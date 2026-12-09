@@ -24,11 +24,11 @@ const entry = intro ? await getEntry('pages', `${lang}/${page}`) : undefined;
 if (intro && !entry) throw new Error(`Missing content entry: ${lang}/${page}`);
 const Content = entry ? (await render(entry)).Content : undefined;
 const title = page === '404' ? copy.missing : (entry?.data.title ?? copy[page]);
-const published = publications.filter(({ preprint, inPreparation }) => !preprint && !inPreparation);
+const published = publications.filter(({ preprint, submitted }) => !preprint && !submitted);
 const years = [...new Set(published.flatMap(({ year }) => year === undefined ? [] : [year]))].sort((a, b) =>
   typeof a === 'number' && typeof b === 'number' ? b - a : typeof a === 'number' ? -1 : typeof b === 'number' ? 1 : a.localeCompare(b)
 );
-const manuscripts = publications.filter(({ inPreparation }) => inPreparation);
+const manuscripts = publications.filter(({ submitted }) => submitted);
 const preprints = publications.filter(({ preprint }) => preprint);
 ---
 <Base lang={lang} page={page} title={title}>
